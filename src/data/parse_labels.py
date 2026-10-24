@@ -7,6 +7,24 @@ import pandas as pd
 COLS = ["frame", "id", "x", "y", "w", "h", "f1", "f2", "f3"]
 IMG_W, IMG_H = 640, 512
 
+def read_split(name, cfg="configs"):
+    """Sequence IDs of a split ('train', 'val' or 'test')."""
+    return [l.strip() for l in (Path(cfg) / f"split_{name}.txt").read_text().splitlines() if l.strip()]
+
+
+def clip_boxes(df, img_w=IMG_W, img_h=IMG_H):
+    """Clip xywh boxes to the image. Boxes left with no area are dropped. Returns a copy."""
+    df = df.copy()
+    x1, y1 = df.x.clip(lower=0), df.y.clip(lower=0)
+    x2, y2 = (df.x + df.w).clip(upper=img_w), (df.y + df.h).clip(upper=img_h)
+    df["x"], df["y"], df["w"], df["h"] = x1, y1, x2 - x1, y2 - y1
+    return df[(df.w > 0) & (df.h > 0)]
+
+
+def sampled_frames(last_frame, step=10):
+    """1-based frame numbers used for training: 1, 1+step, ... up to last_frame.
+    extract_frames.py and to_yolo.py must both use this, so images and labels match."""
+    return list(range(1, last_frame + 1, step))
 
 def load_labels(path):
     """Read one label file into a DataFrame with named columns. Raises on bad shape."""
