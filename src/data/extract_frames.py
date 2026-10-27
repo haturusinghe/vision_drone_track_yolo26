@@ -5,7 +5,7 @@ from parse_labels import load_labels, last_labeled_frame, read_split, sampled_fr
 
 splits = ["train", "val"]
 step = 10                                     # every 10th frame
-limit = 3                                     # first 3 sequences per split (None = all)
+limit = None                                     # first 3 sequences per split (None = all)
 out_root = Path("data/yolo")
 tar_path = Path("data/yolo_frames.tar")
 
