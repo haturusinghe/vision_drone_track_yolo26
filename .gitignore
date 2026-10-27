@@ -5,4 +5,4 @@ runs/
 *.zip
 __pycache__/
 .ipynb_checkpoints/
-.venv/
+.venv/datasets/
