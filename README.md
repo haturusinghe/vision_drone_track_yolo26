@@ -6,7 +6,7 @@ Project of the Data Science Club ELTE.
 **Pipeline:** thermal video → YOLO26n drone detector (fine-tuned) → BoT-SORT tracker → drone tracks with IDs
 
 ## Demo
-- **2-minute demo video** (4 test videos: good, medium crowd, crowded, hard case): https://drive.google.com/drive/folders/1GC8Eat064baDHYGEjs2Lc9DDwoNB58I_
+- **2-minute demo video** (4 test videos: good, medium crowd, crowded, hard case): [https://drive.google.com/drive/folders/1GC8Eat064baDHYGEjs2Lc9DDwoNB58I_](https://drive.google.com/drive/folders/1GC8Eat064baDHYGEjs2Lc9DDwoNB58I_)
 - Short clips in this repo (12 s each, test videos):
   - `results/demo/MultiUAV-245_botsort_yolo.mp4`: good case, 20 drones, 20 IDs kept
   - `results/demo/MultiUAV-005_botsort_yolo.mp4`: crowded scene, 92 drones
