@@ -2,8 +2,8 @@ from ultralytics import YOLO
 import time
 
 # settings
-model_name = "yolo26s.pt"            # start from the COCO model
-data_file = "configs/yolo_data.yaml"
+model_name = "yolo26n.pt"            # small, fast model
+data_file = "configs/yolo_data.yaml" # full dataset
 epochs = 1                           # 1 epoch to measure the time
 image_size = 640
 batch_size = 8
@@ -20,11 +20,11 @@ model.train(
     device="mps",                    # Mac GPU
     seed=0,
     deterministic=False,             # faster on the Mac GPU
-    project="runs/detect",
-    name=run_name,
+    name=run_name,                   # saved to runs/detect/epoch_timing
     exist_ok=True,
 )
 end = time.time()
 
 minutes = (end - start) / 60
-print("total time:", round(minutes, 1), "minutes for", epochs, "epoch(s)")
+print("one epoch (train + val):", round(minutes, 1), "min")
+print("estimated 25 epochs:", round(minutes * 25 / 60, 1), "hours")
