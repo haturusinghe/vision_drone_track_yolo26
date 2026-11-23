@@ -9,3 +9,4 @@ __pycache__/
 datasets/
 .DS_Store
 .pytest_cache/
+results/demo/demo_*.mp4
