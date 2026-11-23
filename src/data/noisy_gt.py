@@ -8,7 +8,7 @@ from parse_labels import IMG_W, IMG_H, read_split
 
 # settings
 split = "val"
-limit = 3                    # first N sequences (None = all)
+limit = None                    # first N sequences (None = all)
 mot_root = Path("data/mot")
 jitter = 0.10                # box shift/resize, as a fraction of box size
 miss_rate = 0.10             # share of real boxes dropped (missed drones)
