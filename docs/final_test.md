@@ -35,7 +35,7 @@ Per-video numbers: results/tracking_test_yolo.csv
 - Improve the detector: more epochs, larger image size, larger model (#24)
 
 ## How to reproduce
-1. Test data: `python src/data/to_yolo.py --splits test`, run `extract_frames.py` with splits = ["test"], `python src/data/to_mot.py --splits test`
+1. Test data: `python src/data/to_yolo.py --splits test`, run `src/data/extract_frames.py` with splits = ["test"], `python src/data/to_mot.py --splits test`
 2. Detection: model.val(data="configs/yolo_data.yaml", split="test")
 3. Tracking: set split = "test" in detect_videos.py, run_tracker.py, run_eval.py, then run them in that order
 
