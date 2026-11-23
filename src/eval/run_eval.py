@@ -15,9 +15,9 @@ from parse_labels import read_split
 split = "val"
 limit = None                               # first N sequences (None = all)
 mot_root = Path("data/mot")
-tracker_names = ["bytetrack", "botsort"]
+tracker_names = ["bytetrack_yolo", "botsort_yolo"]
 iou_min = 0.5                              # a box counts as a match if IoU >= 0.5
-out_file = Path(f"results/tracking_{split}.csv")
+out_file = Path(f"results/tracking_{split}_yolo.csv")
 
 metrics = ["idf1", "mota", "num_switches", "recall", "precision", "num_false_positives", "num_misses", "num_unique_objects"]
 cols = ["frame", "id", "x", "y", "w", "h", "conf", "a", "b", "c"]
