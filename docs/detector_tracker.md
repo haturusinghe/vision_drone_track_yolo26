@@ -1,4 +1,4 @@
-# Detector + tracker on real detections (#16)
+# Detector + tracker on real detections (#25)
 
 ## Pipeline
 val videos -> best.pt (yolo26n from #10) -> det/yolo.txt -> BoT-SORT / ByteTrack -> tracks -> run_eval.py
@@ -27,8 +27,8 @@ Per-video numbers: results/tracking_val_yolo.csv
 
 ## Next steps
 - Try a higher new_track_thresh (e.g. 0.5) so only confident boxes start tracks
-- Improve the detector on the problem videos (#15)
-- Final evaluation on the test split (#19)
+- Improve the detector on the problem videos (#24)
+- Final evaluation on the test split (#28)
 
 ## How to run
 python src/detect/detect_videos.py
