@@ -1,0 +1,7 @@
+model,frames_set,frames,real_drones,boxes,tp,fp,fn,precision,recall
+zero-shot yolo26s (#9),#9 frames,21,147,7,5,2,142,0.714,0.034
+zero-shot yolo26s (#9),all val frames,1889,37290,1118,449,669,36841,0.402,0.012
+zero-shot yolo26n,#9 frames,21,147,29,24,5,123,0.828,0.163
+zero-shot yolo26n,all val frames,1889,37290,2145,1100,1045,36190,0.513,0.029
+trained yolo26n (#10),#9 frames,21,147,145,144,1,3,0.993,0.98
+trained yolo26n (#10),all val frames,1889,37290,38271,34921,3350,2369,0.912,0.936
