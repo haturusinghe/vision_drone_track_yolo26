@@ -1,0 +1,64 @@
+"""Run a tracker on MOT-format detections (det.txt) and save tracks.
+Run: python src/track/run_tracker.py
+Input:  data/mot/<split>/<seq>/det/det.txt       (frame,-1,x,y,w,h,conf,-1,-1,-1)
+Output: data/mot/<split>/<seq>/tracks/<name>.txt (frame,id,x,y,w,h,conf,-1,-1,-1)"""
+import sys
+import configparser
+from pathlib import Path
+import numpy as np
+import pandas as pd
+from ultralytics.engine.results import Boxes
+from ultralytics.trackers.byte_tracker import BYTETracker
+from ultralytics.utils import IterableSimpleNamespace, YAML
+from ultralytics.utils.checks import check_yaml
+
+sys.path.append("src/data")
+from parse_labels import IMG_W, IMG_H, read_split
+
+# settings
+split = "val"
+limit = 3                          # first N sequences (None = all)
+mot_root = Path("data/mot")
+tracker_cfg = "bytetrack.yaml"     # Ultralytics tracker settings
+out_name = "bytetrack"             # name of the output file
+
+cols = ["frame", "id", "x", "y", "w", "h", "conf", "a", "b", "c"]
+cfg = IterableSimpleNamespace(**YAML.load(check_yaml(tracker_cfg)))
+
+for seq in read_split(split)[:limit]:
+    seq_dir = mot_root / split / seq
+    det = pd.read_csv(seq_dir / "det" / "det.txt", header=None, names=cols)
+
+    # number of frames in the video (so frames with no detections are still sent)
+    info = configparser.ConfigParser()
+    info.read(seq_dir / "seqinfo.ini")
+    n_frames = int(info["Sequence"]["seqLength"])
+
+    tracker = BYTETracker(cfg)     # new tracker for every video
+    rows = []
+
+    for frame in range(1, n_frames + 1):
+        d = det[det["frame"] == frame]
+
+        # tracker wants [x1, y1, x2, y2, conf, class]
+        boxes = np.zeros((len(d), 6), dtype=np.float32)
+        boxes[:, 0] = d["x"]
+        boxes[:, 1] = d["y"]
+        boxes[:, 2] = d["x"] + d["w"]
+        boxes[:, 3] = d["y"] + d["h"]
+        boxes[:, 4] = d["conf"]
+
+        tracks = tracker.update(Boxes(boxes, (IMG_H, IMG_W)))
+
+        # each track row: [x1, y1, x2, y2, track_id, score, class, idx]
+        for t in tracks.reshape(-1, 8):
+            x1, y1, x2, y2, track_id, score = t[:6]
+            rows.append([frame, int(track_id), x1, y1, x2 - x1, y2 - y1, score, -1, -1, -1])
+
+    out = pd.DataFrame(rows, columns=cols)
+    out_dir = seq_dir / "tracks"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out.to_csv(out_dir / f"{out_name}.txt", header=False, index=False, float_format="%.3f")
+
+    gt = pd.read_csv(seq_dir / "gt" / "gt.txt", header=None)
+    print(seq, "| frames:", n_frames, "| gt ids:", gt[1].nunique(), "| track ids:", out["id"].nunique(), "| track boxes:", len(out))
