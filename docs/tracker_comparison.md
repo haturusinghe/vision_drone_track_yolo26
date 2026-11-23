@@ -21,12 +21,12 @@ Per-video numbers: results/tracking_val.csv
 - IDF1 is the key metric for us (does each drone keep one ID?)
 
 ## Limitations
-- Detections are noisy GT, not real detector output; the real test is #16 (trained detector + tracker)
+- Detections are noisy GT, not real detector output; the real test is #25 (trained detector + tracker)
 - Default tracker settings only; no tuning yet
 - BoT-SORT is slower, because it analyses every video frame
 
 ## Decision
-Use BoT-SORT for the next steps (#16).
+Use BoT-SORT for the next steps (#25).
 
 ## How to run
 python src/data/to_mot.py --splits val
