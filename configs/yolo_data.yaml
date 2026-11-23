@@ -3,3 +3,4 @@ train: images/train    # train images (labels found in labels/train)
 val: images/val        # val images (labels found in labels/val)
 names:
   0: drone             # our only class
+test: images/test     # test images (labels found in labels/test)
