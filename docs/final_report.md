@@ -94,7 +94,7 @@ Test is lower than val, as expected, because val was used to make choices. The d
 - On macOS, make tar files with `COPYFILE_DISABLE=1` to avoid hidden `._` files
 
 ## Demo
-- 2-minute demo video: DEMO_LINK
+- 2-minute demo video: https://drive.google.com/drive/folders/1GC8Eat064baDHYGEjs2Lc9DDwoNB58I_
 - Short clips: `results/demo/`
 
 ## Where to find the details
